@@ -70,7 +70,7 @@ def prepare_dataset(dataset: str = "tinystories", tokenizer: str = "byte", max_m
     print(f"[data] preparing {dataset} with {tokenizer} tokenizer -> {out}")
 
     if dataset == "shakespeare":
-        text = urllib.request.urlopen(SHAKESPEARE_URL).read().decode("utf-8")
+        text = urllib.request.urlopen(SHAKESPEARE_URL, timeout=60).read().decode("utf-8")
         n = int(0.9 * len(text))
         n_train = _write_docs(out / "train.bin", [text[:n]], tok)
         n_val = _write_docs(out / "val.bin", [text[n:]], tok)
